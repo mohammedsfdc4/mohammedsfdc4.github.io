@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mohammed Abdul · Senior Salesforce Developer</title>
+<meta name="description" content="Mohammed Abdul, Senior Salesforce Developer for banking, telecom and manufacturing. Service Cloud, Agentforce, Apex, LWC and integrations.">
+<style>
+  :root { --bg: #f6f3ee; --ink: #111418; --muted: #6b6f76; --line: #dcd6cc; --accent: #0b5cab; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; font-size: 17px; line-height: 1.6; overflow-x: hidden; }
+  a { color: inherit; text-decoration: none; }
+  .serif { font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+
+  #dot { position: fixed; width: 18px; height: 18px; border-radius: 50%; background: var(--accent); pointer-events: none; z-index: 99; transform: translate(-50%, -50%); transition: width .25s, height .25s, opacity .25s; mix-blend-mode: multiply; opacity: 0; }
+  #dot.big { width: 70px; height: 70px; opacity: .25; }
+
+  nav { padding: 28px 0; }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; font-size: 15px; }
+  nav .me { font-weight: 700; letter-spacing: .02em; }
+  nav ul { list-style: none; display: flex; gap: 28px; }
+  nav ul a { position: relative; }
+  nav ul a::after { content: ""; position: absolute; left: 0; bottom: -3px; height: 1px; width: 100%; background: var(--ink); transform: scaleX(0); transform-origin: right; transition: transform .35s; }
+  nav ul a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+  header.hero { padding: 70px 0 60px; }
+  .hero .label { font-size: 14px; letter-spacing: .18em; text-transform: uppercase; color: var(--muted); margin-bottom: 26px; display: flex; align-items: center; gap: 10px; }
+  .hero .label i { width: 8px; height: 8px; border-radius: 50%; background: #2e844a; }
+  .hero h1 { font-size: clamp(48px, 9vw, 118px); line-height: .98; font-weight: 400; letter-spacing: -0.03em; }
+  .hero h1 .line { display: block; overflow: hidden; }
+  .hero h1 .line span { display: inline-block; transform: translateY(110%); animation: rise 1s cubic-bezier(.2,.7,.2,1) forwards; }
+  .hero h1 .line:nth-child(2) span { animation-delay: .12s; }
+  .hero h1 .line:nth-child(3) span { animation-delay: .24s; }
+  .hero h1 em { color: var(--accent); }
+  @keyframes rise { to { transform: none } }
+  .hero .row { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 50px; align-items: end; }
+  .hero p.lead { font-size: 20px; color: #33373d; max-width: 480px; opacity: 0; animation: fade 1s .6s forwards; }
+  @keyframes fade { to { opacity: 1 } }
+  .hero .links { display: flex; gap: 14px; justify-content: flex-end; flex-wrap: wrap; opacity: 0; animation: fade 1s .8s forwards; }
+  .pillbtn { border: 1px solid var(--ink); border-radius: 999px; padding: 12px 22px; font-size: 15px; transition: background .25s, color .25s; }
+  .pillbtn:hover { background: var(--ink); color: var(--bg); }
+  .pillbtn.solid { background: var(--ink); color: var(--bg); }
+  .pillbtn.solid:hover { background: var(--accent); border-color: var(--accent); }
+
+  .marquee { border-block: 1px solid var(--line); padding: 26px 0; overflow: hidden; }
+  .marquee .track { display: flex; width: max-content; animation: slide 30s linear infinite; }
+  .marquee span { font-size: clamp(28px, 4vw, 44px); padding: 0 34px; white-space: nowrap; color: #2a2e34; }
+  .marquee span::after { content: "✦"; color: var(--accent); margin-left: 68px; font-size: .6em; vertical-align: middle; }
+  @keyframes slide { to { transform: translateX(-50%) } }
+  .marquee-label { text-align: center; color: var(--muted); font-size: 13px; letter-spacing: .16em; text-transform: uppercase; padding-top: 18px; }
+
+  section { padding: 110px 0; }
+  .sec-head { display: grid; grid-template-columns: 220px 1fr; gap: 40px; margin-bottom: 50px; }
+  .sec-head .n { color: var(--muted); font-size: 14px; letter-spacing: .14em; text-transform: uppercase; padding-top: 14px; }
+  .sec-head h2 { font-size: clamp(36px, 5vw, 60px); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
+
+  .about .body { margin-left: 260px; max-width: 680px; font-size: 20px; color: #2a2e34; }
+  .about .body p { margin-bottom: 20px; }
+
+  .work-list { border-top: 1px solid var(--line); }
+  .work { display: grid; grid-template-columns: 60px 1.2fr 1.5fr 40px; gap: 24px; align-items: center; padding: 30px 0; border-bottom: 1px solid var(--line); transition: padding .35s, background .35s; position: relative; }
+  .work:hover { padding-left: 16px; padding-right: 16px; background: #efeae2; }
+  .work .i { color: var(--muted); font-size: 14px; }
+  .work h3 { font-size: clamp(22px, 2.6vw, 32px); font-weight: 400; line-height: 1.15; }
+  .work p { color: var(--muted); font-size: 15px; }
+  .work .tags { margin-top: 8px; font-size: 13px; color: var(--accent); }
+  .work .arrow { font-size: 26px; transition: transform .35s; }
+  .work:hover .arrow { transform: translateX(8px) rotate(-45deg); color: var(--accent); }
+
+  .exp { display: grid; gap: 0; border-top: 1px solid var(--line); }
+  .job { display: grid; grid-template-columns: 220px 1fr auto; gap: 40px; padding: 26px 0; border-bottom: 1px solid var(--line); }
+  .job .when { color: var(--muted); font-size: 15px; }
+  .job h3 { font-size: 24px; font-weight: 400; }
+  .job .co { color: var(--muted); }
+  .job ul { margin: 10px 0 0 18px; color: #3a3e44; font-size: 16px; }
+  .job .now { font-size: 12px; letter-spacing: .12em; color: #2e844a; border: 1px solid #2e844a; padding: 3px 10px; border-radius: 999px; align-self: start; }
+
+  .skills { margin-left: 260px; display: grid; grid-template-columns: 1fr 1fr; gap: 34px 50px; }
+  .skills h4 { font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; font-weight: 600; }
+  .skills p { font-size: 19px; }
+
+  .certs { margin-left: 260px; }
+  .cert { display: flex; justify-content: space-between; padding: 18px 0; border-bottom: 1px solid var(--line); font-size: 20px; }
+  .cert span { color: var(--muted); font-size: 15px; }
+
+  .contact { text-align: center; padding: 140px 0; }
+  .contact h2 { font-size: clamp(44px, 8vw, 110px); font-weight: 400; line-height: 1; letter-spacing: -0.03em; }
+  .contact h2 a { border-bottom: 3px solid var(--accent); transition: color .25s; }
+  .contact h2 a:hover { color: var(--accent); }
+  .contact p { color: var(--muted); margin: 26px 0; }
+  .contact .links { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+  footer { border-top: 1px solid var(--line); padding: 26px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; }
+
+  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+  .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    nav ul { display: none; }
+    .hero .row, .sec-head { grid-template-columns: 1fr; gap: 16px; }
+    .hero .links { justify-content: flex-start; }
+    .about .body, .skills, .certs { margin-left: 0; }
+    .skills { grid-template-columns: 1fr; }
+    .work { grid-template-columns: 40px 1fr 30px; }
+    .work p, .work .tags { grid-column: 2; }
+    .job { grid-template-columns: 1fr; gap: 6px; }
+    #dot { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } .reveal, .hero p.lead, .hero .links { opacity: 1; transform: none; } .hero h1 .line span { transform: none; } }
+</style>
+</head>
+<body>
+<div id="dot"></div>
+<nav><div class="wrap">
+  <a class="me" href="#top">Mohammed Abdul</a>
+  <ul><li><a href="#about">About</a></li><li><a href="#work">Work</a></li><li><a href="#experience">Experience</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <div class="label"><i></i>Senior Salesforce Developer · Open to remote roles</div>
+  <h1 class="serif">
+    <span class="line"><span>Salesforce,</span></span>
+    <span class="line"><span>done <em>properly.</em></span></span>
+  </h1>
+  <div class="row">
+    <p class="lead">I build Service Cloud, Agentforce, Apex, LWC and integrations for banking, telecom and manufacturing. Right now, at 3D Systems.</p>
+    <div class="links">
+      <a class="pillbtn solid" href="#work">Selected work ↓</a>
+      <a class="pillbtn" href="https://github.com/mohammedsfdc4" target="_blank" rel="noopener">GitHub</a>
+      <a class="pillbtn" href="https://www.linkedin.com/in/mohammed-abdul-ba37051a9/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</div></header>
+
+<div class="marquee" aria-label="Clients">
+  <div class="track serif">
+    <span>3D Systems</span><span>AT&amp;T</span><span>Charles Schwab</span><span>PNC Bank</span><span>Edward Jones</span>
+    <span>3D Systems</span><span>AT&amp;T</span><span>Charles Schwab</span><span>PNC Bank</span><span>Edward Jones</span>
+  </div>
+</div>
+<p class="marquee-label">Teams I've built Salesforce for</p>
+
+<section id="about"><div class="wrap">
+  <div class="sec-head reveal"><div class="n">01 · About</div><h2 class="serif">Where business process meets code.</h2></div>
+  <div class="body reveal">
+    <p>I've built on Salesforce for Charles Schwab, PNC Bank, Edward Jones, AT&amp;T and now 3D Systems: Apex that holds up at real data volumes, Lightning Web Components people actually like using, and integrations with SAP, Oracle and other ERPs through REST, MuleSoft and Dell Boomi.</p>
+    <p>At 3D Systems I rolled out Agentforce for the service reps and keep the Service Cloud automation behind it fast and clean. Before that I worked in financial services, where controls and audit trails aren't optional.</p>
+    <p>I care about doing it right on the platform: bulk-safe code, tests that mean something, and a sharing model the business can trust.</p>
+  </div>
+</div></section>
+
+<section id="work" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head reveal"><div class="n">02 · Selected work</div><h2 class="serif">Five projects. All tested. All public.</h2></div>
+  <div class="work-list">
+    <a class="work reveal" href="https://github.com/mohammedsfdc4/sf-case-sla-escalation-engine" target="_blank" rel="noopener"><span class="i">01</span><h3 class="serif">Case SLA Escalation Engine</h3><div><p>Business-hours SLAs, tiered escalation through platform events, a live LWC timer and an Agentforce action.</p><div class="tags">Service Cloud · Agentforce · Batch Apex</div></div><span class="arrow">→</span></a>
+    <a class="work reveal" href="https://github.com/mohammedsfdc4/sf-security-posture-scanner" target="_blank" rel="noopener"><span class="i">02</span><h3 class="serif">Security Posture Scanner</h3><div><p>Nightly checks for over-privileged users, dormant accounts and risky setup changes, triaged from an LWC dashboard.</p><div class="tags">Platform Security · USER_MODE · LWC</div></div><span class="arrow">→</span></a>
+    <a class="work reveal" href="https://github.com/mohammedsfdc4/sf-integration-hub" target="_blank" rel="noopener"><span class="i">03</span><h3 class="serif">ERP Integration Hub</h3><div><p>Outbound REST with retries and idempotency keys, plus an inbound HMAC-signed webhook. Every call logged.</p><div class="tags">Named Credentials · Apex REST · Queueable</div></div><span class="arrow">→</span></a>
+    <a class="work reveal" href="https://github.com/mohammedsfdc4/sf-loan-origination-automation" target="_blank" rel="noopener"><span class="i">04</span><h3 class="serif">Loan Origination Automation</h3><div><p>Lending in Flow and validation rules: risk tiers, maker-checker approvals and Reg B adverse-action tasks.</p><div class="tags">Flow · Financial Services · Path</div></div><span class="arrow">→</span></a>
+    <a class="work reveal" href="https://github.com/mohammedsfdc4/sf-account-360-lwc" target="_blank" rel="noopener"><span class="i">05</span><h3 class="serif">Account 360</h3><div><p>Customer health score, KPI tiles, inline edit and a sidebar quick view over Lightning Message Service.</p><div class="tags">LWC · LDS · LMS · Jest</div></div><span class="arrow">→</span></a>
+  </div>
+</div></section>
+
+<section id="experience" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head reveal"><div class="n">03 · Experience</div><h2 class="serif">Where I've done it.</h2></div>
+  <div class="exp">
+    <div class="job reveal"><div class="when">Nov 2025 – Present</div><div><h3 class="serif">Senior Salesforce Developer <span class="co">· 3D Systems</span></h3><ul><li>Rolled out Agentforce for the service reps so they can reach and respond to customers faster</li><li>Build and maintain Service Cloud automation in Apex, Flow and triggers</li><li>Optimize existing CCS processes and code for performance and maintainability</li></ul></div><span class="now">NOW</span></div>
+    <div class="job reveal"><div class="when">Mar 2023 – Nov 2025</div><div><h3 class="serif">Salesforce Developer &amp; Administrator <span class="co">· AT&amp;T</span></h3></div><span></span></div>
+    <div class="job reveal"><div class="when">Aug 2021 – Jan 2023</div><div><h3 class="serif">Salesforce Developer &amp; Administrator <span class="co">· Charles Schwab</span></h3></div><span></span></div>
+    <div class="job reveal"><div class="when">Nov 2018 – Aug 2021</div><div><h3 class="serif">Salesforce Lightning Developer <span class="co">· PNC Bank</span></h3></div><span></span></div>
+    <div class="job reveal"><div class="when">May 2017 – Oct 2018</div><div><h3 class="serif">Salesforce Developer &amp; Administrator <span class="co">· Edward Jones</span></h3></div><span></span></div>
+  </div>
+</div></section>
+
+<section id="skills" style="padding-top:20px"><div class="wrap">
+  <div class="sec-head reveal"><div class="n">04 · Toolkit</div><h2 class="serif">What I reach for.</h2></div>
+  <div class="skills reveal">
+    <div><h4>Development</h4><p>Apex, triggers, Batch &amp; Queueable, LWC, Aura, Visualforce, SOQL/SOSL, Jest</p></div>
+    <div><h4>Clouds</h4><p>Service Cloud, Agentforce, Sales Cloud, Financial Services Cloud, nCino, CPQ, Field Service, OmniStudio</p></div>
+    <div><h4>Integration</h4><p>REST &amp; SOAP, Named Credentials, Platform Events, MuleSoft, Dell Boomi, Heroku</p></div>
+    <div><h4>Admin &amp; DevOps</h4><p>Flow, permission sets, sharing model, SSO, Salesforce DX, Git, Copado</p></div>
+  </div>
+  <div class="certs reveal" style="margin-top:60px">
+    <div class="cert"><b>Salesforce Certified Platform Developer</b><span>Salesforce</span></div>
+    <div class="cert"><b>Salesforce Certified Platform Administrator</b><span>Salesforce</span></div>
+    <div class="cert"><b>Salesforce Certified Agentforce Service Consultant</b><span>Salesforce</span></div>
+    <div class="cert"><b>Double Star Ranger · 282 badges</b><span><a href="https://www.salesforce.com/trailblazer/msfdc04" target="_blank" rel="noopener">Trailhead ↗</a></span></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap reveal">
+  <h2 class="serif">Let's <a href="https://www.linkedin.com/in/mohammed-abdul-ba37051a9/" target="_blank" rel="noopener">talk.</a></h2>
+  <p>Open to remote Senior Salesforce Developer and Salesforce Admin roles, contract or full-time.</p>
+  <div class="links">
+    <a class="pillbtn solid" href="https://www.linkedin.com/in/mohammed-abdul-ba37051a9/" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="pillbtn" href="https://github.com/mohammedsfdc4" target="_blank" rel="noopener">GitHub</a>
+    <a class="pillbtn" href="https://www.salesforce.com/trailblazer/msfdc04" target="_blank" rel="noopener">Trailhead</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap"><span>© 2026 Mohammed Abdul</span><a href="#top">Back to top ↑</a></div></footer>
+
+<script>
+(() => {
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach(n => io.observe(n));
+  if (matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const dot = document.getElementById('dot');
+    let x = 0, y = 0, tx = 0, ty = 0;
+    addEventListener('mousemove', e => { tx = e.clientX; ty = e.clientY; dot.style.opacity = 1; });
+    (function loop() { x += (tx - x) * .18; y += (ty - y) * .18; dot.style.left = x + 'px'; dot.style.top = y + 'px'; requestAnimationFrame(loop); })();
+    document.querySelectorAll('a').forEach(a => { a.addEventListener('mouseenter', () => dot.classList.add('big')); a.addEventListener('mouseleave', () => dot.classList.remove('big')); });
+  }
+})();
+</script>
+</body>
+</html>
